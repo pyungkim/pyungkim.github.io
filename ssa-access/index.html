@@ -141,8 +141,8 @@
   // Access (per 100k, M2): higher = better -> green at the high end (RG + ascending breaks)
   // Travel time (min): lower = better -> green at the low end (GR + ascending breaks)
   const CFG = {
-    access: { get:p=>p.ai, colors:RG, breaks:[0.4,0.8,1.2,1.8,2.8,5],
-              labels:["<0.4","0.4–0.8","0.8–1.2","1.2–1.8","1.8–2.8","2.8–5",">5"], unit:"",
+    access: { get:p=>p.ai, colors:RG, breaks:[0.1,0.2,0.3,0.4,0.6,1],
+              labels:["<0.1","0.1–0.2","0.2–0.3","0.3–0.4","0.4–0.6","0.6–1.0",">1.0"], unit:"",
               title:"SSA accessibility (per 100k)" },
     travel: { get:p=>p.tt, colors:GR, breaks:[15,30,45,60,90,120],
               labels:["0–15","15–30","30–45","45–60","60–90","90–120",">120"], unit:" min",
@@ -249,7 +249,7 @@
     else { big.textContent=fmt(p.tt,0); unit.textContent="min to nearest office"; }
     document.getElementById("dMetrics").innerHTML =
         row("SSA accessibility (/100k)", fmt(p.ai,2))
-      + row("Nearest office", (p.tt===null||p.tt===undefined||isNaN(p.tt))?"no office in range":fmt(p.tt,0)+" min");
+      + row("Nearest office", (p.tt===null||p.tt===undefined||isNaN(p.tt))?"not available":fmt(p.tt,0)+" min");
     document.getElementById("dDemo").innerHTML =
         `<div class="section">County population</div>`
       + row("Total", fmtN(p.pop))
@@ -269,7 +269,7 @@
     for(const p of places){ if(p.k.startsWith(ql)) pre.push(p); else if(p.k.indexOf(ql)>=0) sub.push(p); if(pre.length>=8) break; }
     return pre.concat(sub).slice(0,8); }
   function metricLabel(g){ const l=layerByGeoid[g]; if(!l) return ""; const p=l.feature.properties;
-    return METRIC==="access" ? fmt(p.ai,1) : (fmt(p.tt,0)+" min"); }
+    return METRIC==="access" ? fmt(p.ai,2) : (fmt(p.tt,0)+" min"); }
   function renderSuggest(){ if(!matches.length){sug.style.display="none";return;}
     sug.innerHTML=matches.map((m,i)=>`<div class="item ${i===activeIdx?'active':''}" data-i="${i}"><span class="nm">${m.n}</span><span class="mi">${metricLabel(m.g)}</span></div>`).join("");
     sug.style.display="block";
